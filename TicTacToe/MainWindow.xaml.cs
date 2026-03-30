@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -22,6 +22,11 @@ namespace TicTacToe
     {
         private bool isPlayerTurn;
         private int moveCounter;
+        private bool gameOver;
+        private string lastWinner = string.Empty;
+        private int scoreX;
+        private int scoreO;
+
         public MainWindow()
         {
             InitializeComponent();
@@ -32,6 +37,8 @@ namespace TicTacToe
         {
             isPlayerTurn = false;
             moveCounter = 0;
+            gameOver = false;
+            lastWinner = string.Empty;
 
             button_0_0.Content = String.Empty;
             button_1_0.Content = String.Empty;
@@ -48,22 +55,33 @@ namespace TicTacToe
             button_0_0.Background = Brushes.WhiteSmoke;
             button_1_0.Background = Brushes.WhiteSmoke;
             button_2_0.Background = Brushes.WhiteSmoke;
-                                    
+
             button_0_1.Background = Brushes.WhiteSmoke;
             button_1_1.Background = Brushes.WhiteSmoke;
             button_2_1.Background = Brushes.WhiteSmoke;
-                                    
+
             button_0_2.Background = Brushes.WhiteSmoke;
             button_1_2.Background = Brushes.WhiteSmoke;
             button_2_2.Background = Brushes.WhiteSmoke;
+
+            UpdateStatus();
         }
 
+        private void UpdateStatus()
+        {
+            if (gameOver)
+                statusLabel.Content = lastWinner == "draw" ? "It's a draw!" : $"{lastWinner} wins!";
+            else
+                statusLabel.Content = isPlayerTurn ? "O's turn" : "X's turn";
+
+            scoreLabel.Content = $"X: {scoreX}  |  O: {scoreO}";
+        }
 
         private void ButtonOnClick(object sender, RoutedEventArgs e)
         {
             Button button = sender as Button;
-            
-            if (moveCounter >= 9)
+
+            if (gameOver)
             {
                 SetUp();
                 return;
@@ -77,70 +95,96 @@ namespace TicTacToe
             }
             else
                 return;
+
             WinnerChecker();
-            
+            UpdateStatus();
+        }
+
+        private void ResetButton_Click(object sender, RoutedEventArgs e)
+        {
+            SetUp();
         }
 
         private void WinnerChecker()
         {
-            if(button_0_0.Content != String.Empty && button_0_0.Content == button_0_1.Content && button_0_1.Content == button_0_2.Content)
+            string currentWinner = isPlayerTurn ? "X" : "O";
+
+            if (button_0_0.Content != String.Empty && button_0_0.Content == button_0_1.Content && button_0_1.Content == button_0_2.Content)
             {
-                moveCounter = 9;
+                gameOver = true;
+                lastWinner = currentWinner;
+                if (lastWinner == "X") scoreX++; else scoreO++;
                 button_0_0.Background = Brushes.SpringGreen;
                 button_0_1.Background = Brushes.SpringGreen;
                 button_0_2.Background = Brushes.SpringGreen;
             }
-            if (button_1_0.Content != String.Empty && button_1_0.Content == button_1_1.Content && button_1_1.Content == button_1_2.Content)
+            else if (button_1_0.Content != String.Empty && button_1_0.Content == button_1_1.Content && button_1_1.Content == button_1_2.Content)
             {
-                moveCounter = 9;
+                gameOver = true;
+                lastWinner = currentWinner;
+                if (lastWinner == "X") scoreX++; else scoreO++;
                 button_1_0.Background = Brushes.SpringGreen;
                 button_1_1.Background = Brushes.SpringGreen;
                 button_1_2.Background = Brushes.SpringGreen;
             }
-            if (button_2_0.Content != String.Empty && button_2_0.Content == button_2_1.Content && button_2_1.Content == button_2_2.Content)
+            else if (button_2_0.Content != String.Empty && button_2_0.Content == button_2_1.Content && button_2_1.Content == button_2_2.Content)
             {
-                moveCounter = 9;
+                gameOver = true;
+                lastWinner = currentWinner;
+                if (lastWinner == "X") scoreX++; else scoreO++;
                 button_2_0.Background = Brushes.SpringGreen;
                 button_2_1.Background = Brushes.SpringGreen;
                 button_2_2.Background = Brushes.SpringGreen;
             }
-
-
-            if (button_0_0.Content != String.Empty && button_0_0.Content == button_1_0.Content && button_1_0.Content == button_2_0.Content)
+            else if (button_0_0.Content != String.Empty && button_0_0.Content == button_1_0.Content && button_1_0.Content == button_2_0.Content)
             {
-                moveCounter = 9;
+                gameOver = true;
+                lastWinner = currentWinner;
+                if (lastWinner == "X") scoreX++; else scoreO++;
                 button_0_0.Background = Brushes.SpringGreen;
                 button_1_0.Background = Brushes.SpringGreen;
                 button_2_0.Background = Brushes.SpringGreen;
             }
-            if (button_0_1.Content != String.Empty && button_0_1.Content == button_1_1.Content && button_1_1.Content == button_2_1.Content)
+            else if (button_0_1.Content != String.Empty && button_0_1.Content == button_1_1.Content && button_1_1.Content == button_2_1.Content)
             {
-                moveCounter = 9;
+                gameOver = true;
+                lastWinner = currentWinner;
+                if (lastWinner == "X") scoreX++; else scoreO++;
                 button_0_1.Background = Brushes.SpringGreen;
                 button_1_1.Background = Brushes.SpringGreen;
                 button_2_1.Background = Brushes.SpringGreen;
             }
-            if (button_0_2.Content != String.Empty && button_0_2.Content == button_1_2.Content && button_1_2.Content == button_2_2.Content)
+            else if (button_0_2.Content != String.Empty && button_0_2.Content == button_1_2.Content && button_1_2.Content == button_2_2.Content)
             {
-                moveCounter = 9;
+                gameOver = true;
+                lastWinner = currentWinner;
+                if (lastWinner == "X") scoreX++; else scoreO++;
                 button_0_2.Background = Brushes.SpringGreen;
                 button_1_2.Background = Brushes.SpringGreen;
                 button_2_2.Background = Brushes.SpringGreen;
             }
-
-            if (button_0_0.Content != String.Empty && button_0_0.Content == button_1_1.Content && button_1_1.Content == button_2_2.Content)
+            else if (button_0_0.Content != String.Empty && button_0_0.Content == button_1_1.Content && button_1_1.Content == button_2_2.Content)
             {
-                moveCounter = 9;
+                gameOver = true;
+                lastWinner = currentWinner;
+                if (lastWinner == "X") scoreX++; else scoreO++;
                 button_0_0.Background = Brushes.SpringGreen;
                 button_1_1.Background = Brushes.SpringGreen;
                 button_2_2.Background = Brushes.SpringGreen;
             }
-            if (button_0_2.Content != String.Empty && button_0_2.Content == button_1_1.Content && button_1_1.Content == button_2_0.Content)
+            else if (button_0_2.Content != String.Empty && button_0_2.Content == button_1_1.Content && button_1_1.Content == button_2_0.Content)
             {
-                moveCounter = 9;
+                gameOver = true;
+                lastWinner = currentWinner;
+                if (lastWinner == "X") scoreX++; else scoreO++;
                 button_0_2.Background = Brushes.SpringGreen;
                 button_1_1.Background = Brushes.SpringGreen;
                 button_2_0.Background = Brushes.SpringGreen;
+            }
+            else if (moveCounter == 9)
+            {
+                gameOver = true;
+                lastWinner = "draw";
             }
         }
     }
